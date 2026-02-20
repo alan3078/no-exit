@@ -1,0 +1,339 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Base ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #161618;
+  color: #e5e5ea;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0f0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #1a2a1a;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #556650;
+}
+
+/* ===== Atmosphere Overlays ===== */
+.fog-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.03;
+  background: radial-gradient(
+      ellipse at 20% 50%,
+      rgba(100, 140, 100, 0.3) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 80% 20%,
+      rgba(100, 120, 100, 0.2) 0%,
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 50% 80%,
+      rgba(80, 100, 80, 0.25) 0%,
+      transparent 45%
+    );
+  transition: opacity 2s ease;
+}
+
+.fog-overlay.eerie {
+  opacity: 0.07;
+}
+.fog-overlay.danger {
+  opacity: 0.1;
+  background: radial-gradient(
+      ellipse at 20% 50%,
+      rgba(140, 80, 80, 0.3) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 80% 20%,
+      rgba(120, 80, 80, 0.2) 0%,
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 50% 80%,
+      rgba(100, 60, 60, 0.25) 0%,
+      transparent 45%
+    );
+}
+.fog-overlay.terror {
+  opacity: 0.15;
+  background: radial-gradient(
+      ellipse at 20% 50%,
+      rgba(160, 40, 40, 0.35) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 80% 20%,
+      rgba(140, 40, 40, 0.25) 0%,
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 50% 80%,
+      rgba(120, 30, 30, 0.3) 0%,
+      transparent 45%
+    );
+}
+
+.danger-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 51;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 40%,
+    rgba(120, 0, 0, 0.4) 100%
+  );
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+.danger-vignette.active {
+  opacity: 0.3;
+}
+
+/* ===== Typing Cursor ===== */
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+.typing-cursor::after {
+  content: "▌";
+  animation: blink 1s step-end infinite;
+  color: #5a8a5a;
+}
+
+/* ===== Text Styles ===== */
+.text-indent-2 {
+  text-indent: 2em;
+}
+
+/* ===== Screen Shake ===== */
+.screen-shake {
+  animation: shake 0.5s ease-in-out;
+}
+.screen-shake-hard {
+  animation: shake 0.8s ease-in-out;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translate(0);
+  }
+  10% {
+    transform: translate(-3px, 2px);
+  }
+  20% {
+    transform: translate(3px, -1px);
+  }
+  30% {
+    transform: translate(-2px, 3px);
+  }
+  40% {
+    transform: translate(2px, -2px);
+  }
+  50% {
+    transform: translate(-3px, 1px);
+  }
+  60% {
+    transform: translate(3px, 2px);
+  }
+  70% {
+    transform: translate(-1px, -3px);
+  }
+  80% {
+    transform: translate(2px, 3px);
+  }
+  90% {
+    transform: translate(-2px, -1px);
+  }
+}
+
+/* ===== Choice Button Accent Bar ===== */
+.choice-btn::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  border-radius: 3px 0 0 3px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.choice-btn:hover::before {
+  opacity: 1;
+}
+.choice-btn.normal::before {
+  background: #5a8a5a;
+}
+.choice-btn.danger::before {
+  background: #aa3333;
+}
+.choice-btn.safe::before {
+  background: #33aa55;
+}
+.choice-btn.warning::before {
+  background: #aa8833;
+}
+
+/* ===== Timer Pulse ===== */
+@keyframes timerPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(170, 51, 51, 0.6);
+  }
+}
+.timer-pulse {
+  animation: timerPulse 1s ease infinite;
+}
+
+/* ===== Map Marker ===== */
+@keyframes markerPulse {
+  0%,
+  100% {
+    r: 5;
+    opacity: 0.9;
+  }
+  50% {
+    r: 8;
+    opacity: 0.4;
+  }
+}
+
+/* ===== Glitch ===== */
+@keyframes glitch {
+  0% {
+    clip-path: inset(40% 0 61% 0);
+    transform: translate(-2px, 1px);
+  }
+  20% {
+    clip-path: inset(92% 0 1% 0);
+    transform: translate(1px, -3px);
+  }
+  40% {
+    clip-path: inset(43% 0 1% 0);
+    transform: translate(-1px, 2px);
+  }
+  60% {
+    clip-path: inset(25% 0 58% 0);
+    transform: translate(3px, 1px);
+  }
+  80% {
+    clip-path: inset(54% 0 7% 0);
+    transform: translate(-2px, -1px);
+  }
+  100% {
+    clip-path: inset(58% 0 43% 0);
+    transform: translate(0);
+  }
+}
+.glitch-text {
+  animation: glitch 0.3s linear infinite;
+}
+
+/* ═══════════════════════════════════════════════════════ */
+/* ===== Laundromat Theme (cold blue / neon)  ===== */
+/* ═══════════════════════════════════════════════════════ */
+
+/* Fog overlay – icy blue tones */
+.fog-overlay-laundry {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.03;
+  background: radial-gradient(
+      ellipse at 20% 50%,
+      rgba(56, 189, 248, 0.15) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 80% 20%,
+      rgba(100, 140, 200, 0.12) 0%,
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 50% 80%,
+      rgba(80, 100, 180, 0.15) 0%,
+      transparent 45%
+    );
+  transition: opacity 2s ease;
+}
+.fog-overlay-laundry.atmosphere-eerie { opacity: 0.08; }
+.fog-overlay-laundry.atmosphere-danger {
+  opacity: 0.12;
+  background: radial-gradient(
+      ellipse at 20% 50%, rgba(180, 60, 80, 0.25) 0%, transparent 50%),
+    radial-gradient(
+      ellipse at 80% 20%, rgba(56, 189, 248, 0.15) 0%, transparent 40%),
+    radial-gradient(
+      ellipse at 50% 80%, rgba(120, 40, 60, 0.2) 0%, transparent 45%);
+}
+.fog-overlay-laundry.atmosphere-terror {
+  opacity: 0.18;
+  background: radial-gradient(
+      ellipse at 30% 40%, rgba(200, 30, 50, 0.3) 0%, transparent 50%),
+    radial-gradient(
+      ellipse at 70% 70%, rgba(56, 189, 248, 0.1) 0%, transparent 40%),
+    radial-gradient(
+      ellipse at 50% 80%, rgba(140, 20, 40, 0.25) 0%, transparent 45%);
+}
+
+/* Typing cursor – cyan */
+.typing-cursor-laundry::after {
+  content: "▌";
+  animation: blink 1s step-end infinite;
+  color: #38bdf8;
+}
+
+/* Choice button accent bar – laundry palette */
+.choice-btn-laundry {
+  position: relative;
+}
+.choice-btn-laundry::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  border-radius: 3px 0 0 3px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.choice-btn-laundry:hover::before { opacity: 1; }
+.choice-normal-laundry::before   { background: #38bdf8; }
+.choice-danger-laundry::before   { background: #e03040; }
+.choice-safe-laundry::before     { background: #40c070; }
+.choice-warning-laundry::before  { background: #d4a030; }
+
